@@ -1,0 +1,40 @@
+{
+    "name": "md-html-worker",
+    "version": "1.0.0",
+    "description": "Markdown to HTML native worker",
+    "main": "./dist/index.js",
+    "type": "module",
+    "gypfile": true,
+    "exports": {
+        "import": "./dist/index.js"
+    },
+    "scripts": {
+        "build:c": "node-gyp rebuild",
+        "build:ts": "tsc",
+        "build": "npm run build:c && npm run build:ts",
+        "prebuild": "prebuildify --napi --strip",
+        "install": "prebuildify-install || node-gyp rebuild",
+        "prepare": "npm run build"
+    },
+    "devDependencies": {
+        "@types/node": "^22.18.8",
+        "node-addon-api": "^8.5.0",
+        "node-gyp": "^11.4.2",
+        "prebuildify": "^6.0.1",
+        "typescript": "^5.9.3"
+    },
+    "dependencies": {
+        "bindings": "^1.5.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/felliks-c/md-html-worker.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/felliks-c/md-html-worker/issues"
+    },
+    "homepage": "https://github.com/felliks-c/md-html-worker#readme"
+}
